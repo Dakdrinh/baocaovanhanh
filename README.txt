@@ -32,3 +32,6 @@ Cập nhật dữ liệu vận hành(3).xlsx
 
 - Đã bổ sung khu vực Báo cáo vận hành qua Zalo ở trang Tổng quan: xem trước, sao chép nội dung và mở Zalo Web.
 - Chức năng không tự động gửi tin nhắn. Người dùng kiểm tra nội dung, chọn người nhận và nhấn gửi trong Zalo.
+
+- Logo PV Power DHC được đặt tại assets/pv-power-dhc.webp; cần giữ nguyên thư mục assets khi tải lên GitHub.
+- Chức năng Báo cáo qua Zalo đã được gỡ bỏ theo yêu cầu.
