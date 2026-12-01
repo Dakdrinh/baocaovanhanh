@@ -9,6 +9,8 @@
 @media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}.hydrogrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.side{transform:translateX(-100%);transition:.2s}.side.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px}.hamb{display:inline-block}.heading{align-items:flex-start;gap:12px;flex-direction:column}.cards{grid-template-columns:1fr 1fr}.twocol,.hydrogrid{grid-template-columns:1fr}.top{margin-bottom:18px}}
 @media print{.side{position:absolute}.main{margin-left:258px}.status{display:none}.card,.panel{box-shadow:none}}
+
+.zalo-panel{margin:18px 0}.zalo-preview{white-space:pre-wrap;background:#f6f8fb;border:1px solid #e2e8f0;border-radius:10px;padding:15px;line-height:1.65;color:#263449;font-size:14px;min-height:150px}.zalo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn.primary{background:#1769d2;color:#fff;border-color:#1769d2}.btn.primary:hover{filter:brightness(.96)}.zalo-actions .btn{cursor:pointer}
 </style></head>
 <body>
 <div class="app">
@@ -50,6 +52,15 @@
      <div class="mini flow-value-inline"><span>Lượng mưa</span><strong>5,00</strong><small>mm</small></div>
     </div>
    </div>
+  </div>
+  <div class="panel zalo-panel">
+   <div class="panelhead"><div><h3>Báo cáo vận hành qua Zalo</h3><p>Tạo nhanh nội dung báo cáo từ số liệu đang hiển thị trên hệ thống</p></div><span class="tag">Chia sẻ báo cáo</span></div>
+   <div class="zalo-preview" id="zaloPreview" aria-live="polite"></div>
+   <div class="zalo-actions">
+    <button class="btn primary" id="copyZalo" type="button">Sao chép nội dung</button>
+    <button class="btn" id="openZalo" type="button">Mở Zalo để gửi</button>
+   </div>
+   <div class="note">Kiểm tra nội dung trước khi gửi. Website sẽ sao chép báo cáo và mở Zalo; bạn chủ động chọn người nhận và nhấn gửi.</div>
   </div>
   <div class="grid panels">
    <div class="panel"><div class="panelhead"><div><h3>Diễn biến công suất tổ máy</h3><p>H1, H2 và tổng công suất · theo sự kiện nhật ký</p></div><span class="tag">01/12/2026</span></div><svg class="chart" id="powerChart" viewBox="0 0 650 235" role="img" aria-label="Biểu đồ công suất H1 H2 và tổng công suất"></svg><div class="legend"><span><i class="dot" style="background:#2865df"></i>H1</span><span><i class="dot" style="background:#16a6a0"></i>H2</span><span><i class="dot" style="background:#8b65cf"></i>Tổng công suất</span><span>Giới hạn tham chiếu Pmin 39 MW · Pmax 62,5 MW</span></div></div>
@@ -98,13 +109,13 @@
 <script src="data.js"></script>
 <script>
 const D=window.DAKDRINH_DATA;
+const fmt=(n,d=0)=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const p=D.production, h=D.hydro;
 const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
 setText('m-day',fmt(p.terminal));
 setText('m-commercial-day',fmt(p.commercialDay));
 setText('m-commercial-month',fmt(p.commercialMonth));
 setText('m-level',fmt(h.level,2));
-const fmt=(n,d=0)=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const navs=document.querySelectorAll('.nav button');
 navs.forEach(b=>b.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');document.getElementById('crumb').textContent=b.textContent.trim();document.getElementById('side').classList.remove('open');window.scrollTo(0,0)}));
 function drawPower(){
@@ -123,5 +134,52 @@ function bars(id,values){const el=document.getElementById(id);const max=Math.max
 drawPower();bars('qcMini',D.qcCycles);bars('qcFull',D.qcCycles);
 if(document.getElementById('qcMonthTotal')) document.getElementById('qcMonthTotal').textContent=fmt(D.qcDays.reduce((s,d)=>s+Number(d.total||0),0),3);
 document.getElementById('qcTable').innerHTML=D.qcDays.map(d=>`<tr><td>${d.date}/2026</td><td class="num">${fmt(d.total,3)}</td></tr>`).join('');
+
+function buildZaloReport(){
+ const p=D.production, h=D.hydro;
+ const reportDate=p.date || 'Chưa có dữ liệu';
+ const hydroTime=h.time || 'Chưa có dữ liệu';
+ const n=(v,d=0)=>Number(v||0).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+ return [
+  'BÁO CÁO TÌNH HÌNH VẬN HÀNH NHÀ MÁY THỦY ĐIỆN ĐAKĐRINH',
+  'Ngày báo cáo: '+reportDate,
+  '',
+  'SẢN LƯỢNG ĐIỆN',
+  '• Tổng sản lượng tại đầu cực: '+n(p.terminal)+' MWh',
+  '• Sản lượng đo đếm tại 110kV: '+n(p.grid)+' MWh',
+  '• Sản lượng thương mại ngày: '+n(p.commercialDay)+' MWh',
+  '• Lũy kế sản lượng thương mại tháng: '+n(p.commercialMonth)+' MWh',
+  '• Lũy kế sản lượng năm: '+n(p.year)+' MWh',
+  '',
+  'THÔNG SỐ THỦY VĂN ('+hydroTime+')',
+  '• Mực nước hồ: '+n(h.level,2)+' m',
+  '• Lưu lượng về hồ: '+n(h.inflow,2)+' m³/s',
+  '• Lưu lượng chạy máy: '+n(h.generation_flow,2)+' m³/s',
+  '• Duy trì dòng chảy: '+n(h.downstream,2)+' m³/s',
+  '• Lưu lượng xả tràn: '+n(h.spill,2)+' m³/s',
+  '• Lượng mưa: '+n(h.rain,2)+' mm',
+  '',
+  'Người báo cáo: ................................'
+ ].join('\n');
+}
+const zaloPreview=document.getElementById('zaloPreview');
+if(zaloPreview) zaloPreview.textContent=buildZaloReport();
+async function copyZaloReport(){
+ const text=buildZaloReport();
+ try{
+  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text);}
+  else{
+   const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+   const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('copy failed');
+  }
+  const b=document.getElementById('copyZalo');if(b){const old=b.textContent;b.textContent='Đã sao chép';setTimeout(()=>b.textContent=old,1800);}
+ }catch(e){window.prompt('Sao chép nội dung báo cáo bên dưới:',text);}
+}
+document.getElementById('copyZalo')?.addEventListener('click',copyZaloReport);
+document.getElementById('openZalo')?.addEventListener('click',async()=>{
+ await copyZaloReport();
+ window.open('https://chat.zalo.me/','_blank','noopener,noreferrer');
+});
+
 </script>
 </body></html>
