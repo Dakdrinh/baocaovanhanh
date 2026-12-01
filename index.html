@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d46">
+  <title>ĐAKĐRINH | Operation Data Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">Đ</div><div><b>ĐAKĐRINH</b><span>OPERATION DATA CENTER</span></div></div>
+      <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span>Tổng quan</button>
+        <div class="nav-label">DỮ LIỆU VẬN HÀNH</div>
+        <button class="nav-item" data-page="sanluong"><span class="nav-icon">ϟ</span>Sản lượng</button>
+        <button class="nav-item" data-page="thuyvan"><span class="nav-icon">≋</span>Thủy văn</button>
+        <button class="nav-item" data-page="qc"><span class="nav-icon">▤</span>Sản lượng hợp đồng (Qc)</button>
+        <button class="nav-item" data-page="thitruong"><span class="nav-icon">⌁</span>Thị trường điện</button>
+        <div class="nav-label">THÔNG TIN & QUẢN LÝ</div>
+        <button class="nav-item" data-page="dubao"><span class="nav-icon">◷</span>Dự báo</button>
+        <button class="nav-item" data-page="baocao"><span class="nav-icon">▧</span>Báo cáo</button>
+        <button class="nav-item" data-page="c truc" data-page-fix="tructruc"><span class="nav-icon">⇄</span>Theo dõi ca trực</button>
+        <button class="nav-item" data-page="nhatky"><span class="nav-icon">☷</span>Nhật ký cập nhật</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection-dot"></div><span>Giao diện thử nghiệm · Chưa kết nối dữ liệu</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button><div class="crumb">Nhà máy thủy điện <b> / </b> <span id="crumbTitle">Tổng quan</span></div><div class="top-actions"><span class="env-tag">PHIÊN BẢN 1.0</span><div class="avatar">NV</div></div></header>
+      <section class="content" id="content">
+        <div class="page-heading"><div><div class="eyebrow">NHÀ MÁY THỦY ĐIỆN ĐAKĐRINH</div><h1>Tổng quan vận hành</h1><p class="subheading">Theo dõi dữ liệu sản xuất điện, thủy văn và thị trường điện trên một nền tảng.</p></div><div class="date-chip" id="todayLabel">DỮ LIỆU THỬ NGHIỆM</div></div>
+        <div class="notice"><span class="notice-icon">i</span><div><b>Chế độ xem thử nghiệm</b><p>Website hiện chưa kết nối Google Sheets. Không sử dụng các số liệu minh họa để điều hành hoặc ra quyết định vận hành.</p></div></div>
+        <div class="section-title"><div><h2>Chỉ số vận hành</h2><p>Các chỉ tiêu chính sẽ hiển thị sau khi kết nối dữ liệu.</p></div><span class="muted-small">Đơn vị theo dữ liệu nguồn</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Sản lượng điện ngày</span><span class="metric-symbol blue">ϟ</span></div><strong>—</strong><small>MWh · Chưa có dữ liệu</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Lũy kế tháng</span><span class="metric-symbol teal">▥</span></div><strong>—</strong><small>MWh · Chưa có dữ liệu</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Mực nước hồ</span><span class="metric-symbol aqua">≋</span></div><strong>—</strong><small>m · Chưa có dữ liệu</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Lưu lượng về hồ</span><span class="metric-symbol amber">⌁</span></div><strong>—</strong><small>m³/s · Chưa có dữ liệu</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel production-panel"><div class="panel-heading"><div><h3>Sản lượng điện</h3><p>Sản lượng H1, H2 và tổng sản lượng theo ngày</p></div><span class="pill">CHƯA CÓ DỮ LIỆU</span></div><div class="empty-chart"><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Biểu đồ sẽ hiển thị khi có dữ liệu</span></div></article>
+          <article class="panel quick-panel"><div class="panel-heading"><div><h3>Qc & thị trường điện</h3><p>Các chỉ tiêu theo dõi</p></div></div><div class="quick-row"><span>Qc ngày</span><b>— MWh</b></div><div class="quick-row"><span>Qc tháng</span><b>— MWh</b></div><div class="quick-row"><span>Giá thị trường hệ thống</span><b>— đ/kWh</b></div><div class="quick-row"><span>Đối chiếu Qc tháng</span><b class="status-wait">Chưa có dữ liệu</b></div></article>
+        </div>
+        <div class="section-title"><div><h2>Truy cập nhanh</h2><p>Chọn phân hệ để xem cấu trúc dữ liệu và nhập tệp CSV thử nghiệm.</p></div></div>
+        <div class="module-grid" id="quickModules"></div>
+        <footer>ĐAKĐRINH OPERATION DATA CENTER <span>·</span> Giao diện thử nghiệm nội bộ</footer>
+      </section>
+    </main>
+  </div>
+  <input type="file" id="csvPicker" accept=".csv,text/csv" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
