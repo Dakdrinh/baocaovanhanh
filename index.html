@@ -1,57 +1,127 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102d46">
-  <title>ĐAKĐRINH | Operation Data Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐAKĐRINH | Trung tâm dữ liệu vận hành</title>
+<style>
+:root{--navy:#0b1830;--navy2:#102442;--blue:#2463eb;--cyan:#20b8c7;--bg:#f3f6fb;--ink:#17243a;--muted:#718096;--line:#e5eaf2;--white:#fff;--green:#15966a;--amber:#d88a18;--red:#d9534f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}.app{display:flex;min-height:100vh}.side{width:258px;background:linear-gradient(180deg,var(--navy),#102b4c);color:#fff;padding:24px 16px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 26px;border-bottom:1px solid #ffffff20}.brandmark{width:44px;height:44px;border-radius:12px;background:#fff;color:#12345a;display:grid;place-items:center;font-weight:900;font-size:14px}.brand b{display:block;font-size:13px;letter-spacing:.5px}.brand small{color:#aebed3;font-size:10px;letter-spacing:1.3px}.navlabel{color:#8095b3;font-size:10px;font-weight:700;letter-spacing:1.5px;margin:25px 10px 10px}.nav button{width:100%;border:0;background:transparent;color:#c5d2e3;padding:12px 13px;margin:3px 0;border-radius:10px;text-align:left;display:flex;gap:12px;align-items:center;font-size:13px;cursor:pointer}.nav button.active,.nav button:hover{background:#ffffff17;color:#fff}.ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;color:#8da2bd;font-size:10px;line-height:1.6;padding:12px}.main{margin-left:258px;width:calc(100% - 258px);padding:28px 34px 50px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;gap:12px;align-items:center}.status{font-size:11px;color:#8a5b0a;background:#fff4d9;border:1px solid #f5dfaa;padding:7px 11px;border-radius:20px;font-weight:700}.user{width:34px;height:34px;background:#dce8fb;color:#1b4d91;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 20px}.heading h1{font-size:25px;margin:0 0 6px;letter-spacing:-.5px}.heading p{margin:0;color:var(--muted);font-size:12px}.datepill{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 13px;color:#4a5b72;font-size:12px}.grid{display:grid;gap:16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 14px #1d35570a}.card{padding:17px}.cardtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.cardicon{width:32px;height:32px;border-radius:9px;background:#edf3ff;color:#2863c9;display:grid;place-items:center;font-size:16px}.metric{display:inline-block;font-size:25px;font-weight:750;letter-spacing:-.7px;margin:12px 4px 4px 0;vertical-align:baseline}.unit{display:inline-block;font-size:11px;color:var(--muted);vertical-align:baseline}.sub{font-size:10px;color:#8390a3;margin-top:10px}.panels{grid-template-columns:1.45fr 1fr;margin-bottom:17px}.panel{padding:19px}.panelhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.panel h3{font-size:14px;margin:0 0 5px}.panelhead p{font-size:10px;color:var(--muted);margin:0}.tag{font-size:10px;background:#eef4ff;color:#3265b5;padding:6px 9px;border-radius:20px}.chart{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:10px;color:#66758a;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.progresswrap{margin:15px 0 9px}.progressline{height:12px;background:#edf1f6;border-radius:20px;overflow:hidden}.progressfill{height:100%;background:linear-gradient(90deg,#2463eb,#25b8c5);border-radius:20px}.progresslabels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:7px}.twocol{grid-template-columns:1fr 1fr}.hydrogrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mini{padding:14px;border:1px solid var(--line);border-radius:11px;display:flex;align-items:baseline;gap:3px 5px;flex-wrap:wrap;min-width:0}.mini span{font-size:10px;color:var(--muted);white-space:nowrap}.mini strong{display:inline-block;font-size:20px;font-weight:750;margin:0;vertical-align:baseline;white-space:nowrap}.mini small{display:inline-block;font-size:10px;color:var(--muted);vertical-align:baseline;white-space:nowrap}.mini strong+small{margin-left:1px}.mini.flow-metric small{flex-basis:auto;margin-left:0}.mini.flow-value-inline span{flex-basis:100%}.mini.flow-value-inline strong,.mini.flow-value-inline small{align-self:baseline}.mini.hydro-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.mini.flow-inline{display:flex;flex-direction:row;align-items:baseline;gap:3px 5px;flex-wrap:wrap}.mini.flow-inline small{flex-basis:100%;margin-left:0}.mini.compact-inline{display:flex;flex-direction:row;align-items:baseline;gap:3px 5px;flex-wrap:wrap}.mini:has(small):has(strong){row-gap:3px}table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:#718096;font-weight:600;background:#f7f9fc}td,th{padding:11px 10px;border-bottom:1px solid #edf0f5}td.num{text-align:right;font-variant-numeric:tabular-nums}.pill{padding:4px 8px;border-radius:20px;font-size:10px;background:#eaf7f1;color:#13835b}.pill.blue{background:#edf3ff;color:#2863c9}.pill.amber{background:#fff5e4;color:#a86a08}.tablewrap{overflow:auto}.qcbar{height:160px;display:flex;align-items:flex-end;gap:5px;padding:12px 4px 24px;border-bottom:1px solid var(--line)}.qcbar span{flex:1;min-width:4px;background:linear-gradient(180deg,#2db7c3,#2563eb);border-radius:4px 4px 0 0;position:relative}.qcbar span:hover:after{content:attr(data-v);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:9px;white-space:nowrap;color:#34445a}.qcaxis{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:7px}.empty{padding:30px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed #d8e0eb;border-radius:10px;font-size:12px}.note{font-size:10px;color:#8a6a2b;background:#fff9e9;border:1px solid #f5e8c5;padding:10px 12px;border-radius:9px;margin-top:14px}.footer{font-size:10px;color:#98a3b3;text-align:center;margin-top:26px}.btn{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;color:#52647b;font-size:11px;cursor:pointer}.btn:hover{border-color:#9ab6e8}.hamb{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}.hydrogrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.side{transform:translateX(-100%);transition:.2s}.side.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px}.hamb{display:inline-block}.heading{align-items:flex-start;gap:12px;flex-direction:column}.cards{grid-template-columns:1fr 1fr}.twocol,.hydrogrid{grid-template-columns:1fr}.top{margin-bottom:18px}}
+@media print{.side{position:absolute}.main{margin-left:258px}.status{display:none}.card,.panel{box-shadow:none}}
+</style></head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand"><div class="brand-mark company-logo"><img src="assets/pv-power-dhc.webp" alt="PetroVietnam Power DHC"></div><div><b>ĐAKĐRINH</b><span>OPERATION DATA CENTER</span></div></div>
-      <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
-      <nav id="navigation">
-        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span>Tổng quan</button>
-        <div class="nav-label">DỮ LIỆU VẬN HÀNH</div>
-        <button class="nav-item" data-page="sanluong"><span class="nav-icon">ϟ</span>Sản lượng</button>
-        <button class="nav-item" data-page="thuyvan"><span class="nav-icon">≋</span>Thủy văn</button>
-        <button class="nav-item" data-page="qc"><span class="nav-icon">▤</span>Sản lượng hợp đồng (Qc)</button>
-        <button class="nav-item" data-page="thitruong"><span class="nav-icon">⌁</span>Thị trường điện</button>
-        <div class="nav-label">THÔNG TIN & QUẢN LÝ</div>
-        <button class="nav-item" data-page="dubao"><span class="nav-icon">◷</span>Dự báo</button>
-        <button class="nav-item" data-page="baocao"><span class="nav-icon">▧</span>Báo cáo</button>
-        <button class="nav-item" data-page="c truc" data-page-fix="tructruc"><span class="nav-icon">⇄</span>Theo dõi ca trực</button>
-        <button class="nav-item" data-page="nhatky"><span class="nav-icon">☷</span>Nhật ký cập nhật</button>
-      </nav>
-      <div class="sidebar-bottom"><div class="connection-dot"></div><span>Giao diện thử nghiệm · Chưa kết nối dữ liệu</span></div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button><div class="crumb">Nhà máy thủy điện <b> / </b> <span id="crumbTitle">Tổng quan</span></div><div class="top-actions"><span class="env-tag">PHIÊN BẢN 1.0</span><div class="avatar">NV</div></div></header>
-      <section class="content" id="content">
-        <div class="page-heading"><div><div class="eyebrow">NHÀ MÁY THỦY ĐIỆN ĐAKĐRINH</div><h1>Tổng quan vận hành</h1><p class="subheading">Theo dõi dữ liệu sản xuất điện, thủy văn và thị trường điện trên một nền tảng.</p></div><div class="date-chip" id="todayLabel">DỮ LIỆU THỬ NGHIỆM</div></div>
-        <div class="notice"><span class="notice-icon">i</span><div><b>Chế độ xem thử nghiệm</b><p>Website hiện chưa kết nối Google Sheets. Không sử dụng các số liệu minh họa để điều hành hoặc ra quyết định vận hành.</p></div></div>
-        <div class="section-title"><div><h2>Chỉ số vận hành</h2><p>Các chỉ tiêu chính sẽ hiển thị sau khi kết nối dữ liệu.</p></div><span class="muted-small">Đơn vị theo dữ liệu nguồn</span></div>
-        <div class="metric-grid">
-          <article class="metric-card"><div class="metric-top"><span>Sản lượng điện ngày</span><span class="metric-symbol blue">ϟ</span></div><strong>—</strong><small>MWh · Chưa có dữ liệu</small></article>
-          <article class="metric-card"><div class="metric-top"><span>Lũy kế tháng</span><span class="metric-symbol teal">▥</span></div><strong>—</strong><small>MWh · Chưa có dữ liệu</small></article>
-          <article class="metric-card"><div class="metric-top"><span>Mực nước hồ</span><span class="metric-symbol aqua">≋</span></div><strong>—</strong><small>m · Chưa có dữ liệu</small></article>
-          <article class="metric-card"><div class="metric-top"><span>Lưu lượng về hồ</span><span class="metric-symbol amber">⌁</span></div><strong>—</strong><small>m³/s · Chưa có dữ liệu</small></article>
-        </div>
-        <div class="dashboard-grid">
-          <article class="panel production-panel"><div class="panel-heading"><div><h3>Sản lượng điện</h3><p>Sản lượng H1, H2 và tổng sản lượng theo ngày</p></div><span class="pill">CHƯA CÓ DỮ LIỆU</span></div><div class="empty-chart"><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Biểu đồ sẽ hiển thị khi có dữ liệu</span></div></article>
-          <article class="panel quick-panel"><div class="panel-heading"><div><h3>Qc & thị trường điện</h3><p>Các chỉ tiêu theo dõi</p></div></div><div class="quick-row"><span>Qc ngày</span><b>— MWh</b></div><div class="quick-row"><span>Qc tháng</span><b>— MWh</b></div><div class="quick-row"><span>Giá thị trường hệ thống</span><b>— đ/kWh</b></div><div class="quick-row"><span>Đối chiếu Qc tháng</span><b class="status-wait">Chưa có dữ liệu</b></div></article>
-        </div>
-        <div class="section-title"><div><h2>Truy cập nhanh</h2><p>Chọn phân hệ để xem cấu trúc dữ liệu và nhập tệp CSV thử nghiệm.</p></div></div>
-        <div class="module-grid" id="quickModules"></div>
-        <footer>ĐAKĐRINH OPERATION DATA CENTER <span>·</span> Giao diện thử nghiệm nội bộ</footer>
-      </section>
-    </main>
+<div class="app">
+<aside class="side" id="side">
+ <div class="brand"><div class="brandmark">PV<br>DHC</div><div><b>ĐAKĐRINH</b><small>OPERATION DATA CENTER</small></div></div>
+ <div class="navlabel">TRUNG TÂM ĐIỀU HÀNH</div>
+ <nav class="nav">
+  <button class="active" data-page="overview"><span class="ico">▦</span>Tổng quan</button>
+  <button data-page="production"><span class="ico">ϟ</span>Sản lượng điện</button>
+  <button data-page="hydro"><span class="ico">≈</span>Thủy văn</button>
+  <button data-page="qc"><span class="ico">▤</span>Sản lượng hợp đồng (Qc)</button>
+  <button data-page="market"><span class="ico">↗</span>Thị trường điện</button>
+  <button data-page="log"><span class="ico">◷</span>Nhật ký vận hành</button>
+ </nav>
+ <div class="sidefoot">CÔNG TY CỔ PHẦN THỦY ĐIỆN ĐAKĐRINH<br>Giao diện thử nghiệm phục vụ trình duyệt và góp ý</div>
+</aside>
+<main class="main">
+ <div class="top"><div><button class="btn hamb" onclick="document.getElementById('side').classList.toggle('open')">☰</button> <span class="crumb">Hệ thống dữ liệu vận hành / <b id="crumb">Tổng quan</b></span></div><div class="topright"><span class="status">● BẢN THỬ NGHIỆM · DỮ LIỆU MẪU</span><div class="user">VH</div></div></div>
+ <section class="page active" id="overview">
+  <div class="heading"><div><h1>Tổng quan vận hành</h1><p>Tổng hợp tình hình sản xuất và các thông số vận hành Nhà máy thủy điện Đakđrinh</p></div><div class="datepill">Cập nhật dữ liệu: 01/12/2026</div></div>
+  <div class="grid cards">
+   <div class="card"><div class="cardtop">Tổng sản lượng ngày 30/11/2026 <span class="cardicon">ϟ</span></div><div class="metric" id="m-day">3.057</div><div class="unit">MWh</div><div class="sub">Tại đầu cực máy phát</div></div>
+   <div class="card"><div class="cardtop">Sản lượng thương mại ngày <span class="cardicon">▦</span></div><div class="metric" id="m-commercial-day">2.997</div><div class="unit">MWh</div><div class="sub">Đo đếm 110kV × hệ số thương mại</div></div>
+   <div class="card"><div class="cardtop">Lũy kế thương mại tháng 11/2026 <span class="cardicon">⌁</span></div><div class="metric" id="m-commercial-month">54.233</div><div class="unit">MWh</div></div>
+   <div class="card"><div class="cardtop">Mực nước hồ <span class="cardicon">≈</span></div><div class="metric" id="m-level">409,90</div><div class="unit">m</div><div class="sub">Lúc 13:00 ngày 01/12/2026</div></div>
   </div>
-  <input type="file" id="csvPicker" accept=".csv,text/csv" hidden>
-  <script src="app.js"></script>
-</body>
-</html>
+  <div class="grid panels">
+   <div class="panel"><div class="panelhead"><div><h3>Lũy kế sản lượng năm / Kế hoạch năm</h3><p>Tiến độ thực hiện chỉ tiêu sản lượng điện năm 2026</p></div><span class="tag">Năm 2026</span></div>
+    <div style="display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap"><div><div style="font-size:28px;font-weight:800" id="pct">96,78%</div><div class="unit">Mức độ hoàn thành kế hoạch</div></div><div><div style="font-size:19px;font-weight:750" id="remain">17.399 MWh</div><div class="unit">Sản lượng còn lại đến chỉ tiêu</div></div></div>
+    <div class="progresswrap"><div class="progressline"><div class="progressfill" id="progress" style="width:96.78%"></div></div><div class="progresslabels"><span>Thực hiện: 522.601 MWh</span><span>Chỉ tiêu: 540.000 MWh</span></div></div>
+    <div class="note">Kế hoạch năm được lấy từ ô D1 của sheet Sản lượng trong file Excel bạn cung cấp.</div>
+   </div>
+   <div class="panel"><div class="panelhead"><div><h3>Thông số thủy văn mới nhất</h3><p>Thời điểm 13:00 · 01/12/2026</p></div><span class="tag">Thủy văn</span></div>
+    <div class="grid hydrogrid">
+     <div class="mini flow-value-inline"><span>Lưu lượng về hồ</span><strong>168,00</strong><small>m³/s</small></div>
+     <div class="mini flow-value-inline"><span>Lưu lượng chạy máy</span><strong>50,69</strong><small>m³/s</small></div>
+     <div class="mini flow-value-inline"><span>Duy trì dòng chảy</span><strong>1,81</strong><small>m³/s</small></div>
+     <div class="mini flow-value-inline"><span>Lưu lượng xả tràn</span><strong>99,10</strong><small>m³/s</small></div>
+     <div class="mini flow-value-inline"><span>Lượng mưa</span><strong>5,00</strong><small>mm</small></div>
+    </div>
+   </div>
+  </div>
+  <div class="grid panels">
+   <div class="panel"><div class="panelhead"><div><h3>Diễn biến công suất tổ máy</h3><p>H1, H2 và tổng công suất · theo sự kiện nhật ký</p></div><span class="tag">01/12/2026</span></div><svg class="chart" id="powerChart" viewBox="0 0 650 235" role="img" aria-label="Biểu đồ công suất H1 H2 và tổng công suất"></svg><div class="legend"><span><i class="dot" style="background:#2865df"></i>H1</span><span><i class="dot" style="background:#16a6a0"></i>H2</span><span><i class="dot" style="background:#8b65cf"></i>Tổng công suất</span><span>Giới hạn tham chiếu Pmin 39 MW · Pmax 62,5 MW</span></div></div>
+   <div class="panel"><div class="panelhead"><div><h3>Sản lượng hợp đồng (Qc)</h3><p>Ngày 01/12/2026 · 48 chu kỳ, mỗi chu kỳ 30 phút</p></div><span class="tag">Qc ngày</span></div><div style="font-size:25px;font-weight:800">1.896,193 <span class="unit">MWh</span></div><div class="unit" style="margin:4px 0 10px">Tổng Qc ngày theo file dữ liệu</div><div class="qcbar" id="qcMini"></div><div class="qcaxis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="note">Dữ liệu Qc được lưu nối tiếp theo ngày, không ghi đè. Tháng hiện tại xem chi tiết 48 chu kỳ; các tháng đã qua chỉ xem tổng Qc theo tháng.</div></div>
+  </div>
+ </section>
+ <section class="page" id="production"><div class="heading"><div><h1>Sản lượng điện</h1><p>Tổng sản lượng điện và sản lượng thương mại</p></div><span class="datepill">Dữ liệu đến 30/11/2026</span></div>
+  <div class="grid cards">
+   <div class="card"><div class="cardtop">Tổng sản lượng tại đầu cực</div><div class="metric">3.057</div><div class="unit">MWh</div></div>
+   <div class="card"><div class="cardtop">Tổng sản lượng đo đếm 110kV</div><div class="metric">3.009</div><div class="unit">MWh</div></div>
+   <div class="card"><div class="cardtop">Sản lượng thương mại ngày</div><div class="metric">2.997</div><div class="unit">MWh</div></div>
+  </div>
+  <div class="grid panels"><div class="panel"><div class="panelhead"><div><h3>Các chỉ số lũy kế</h3><p>Trích từ sheet Sản lượng</p></div></div><div class="grid twocol">
+   <div class="mini"><span>Lũy kế thương mại tháng</span><strong>54.233</strong><small>MWh</small></div>
+   <div class="mini"><span>Lũy kế năm</span><strong>522.601</strong><small>MWh</small></div>
+   <div class="mini"><span>Từ khi vận hành</span><strong>7.890.234</strong><small>MWh</small></div>
+   <div class="mini"><span>Kế hoạch năm 2026</span><strong>540.000</strong><small>MWh</small></div>
+  </div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Tiến độ kế hoạch năm</h3><p>Lũy kế năm so với kế hoạch năm</p></div></div><div style="font-size:30px;font-weight:800">96,78%</div><div class="progresswrap"><div class="progressline"><div class="progressfill" style="width:96.78%"></div></div></div><div class="unit">Còn thiếu 17.399 MWh để đạt kế hoạch năm.</div></div></div>
+  <div class="note">Sản lượng thương mại được xác định bằng sản lượng đo đếm phía 110kV nhân hệ số thương mại. Lũy kế tháng trong bảng nguồn là lũy kế sản lượng thương mại.</div>
+ </section>
+ <section class="page" id="hydro"><div class="heading"><div><h1>Thủy văn</h1><p>Thông số thủy văn theo thời điểm và tổng hợp ngày</p></div><span class="datepill">01/12/2026 · 13:00</span></div>
+  <div class="grid cards">
+   <div class="card"><div class="cardtop">Mực nước hồ</div><div class="metric">409,90</div><div class="unit">m</div></div>
+   <div class="card"><div class="cardtop">Lưu lượng về hồ</div><div class="metric">168,00</div><div class="unit">m³/s</div></div>
+   <div class="card"><div class="cardtop">Lưu lượng chạy máy</div><div class="metric">50,69</div><div class="unit">m³/s</div></div>
+   <div class="card"><div class="cardtop">Duy trì dòng chảy</div><div class="metric">1,81</div><div class="unit">m³/s</div></div>
+   <div class="card"><div class="cardtop">Lưu lượng xả tràn</div><div class="metric">99,10</div><div class="unit">m³/s</div></div>
+  </div>
+  <div class="panel"><div class="panelhead"><div><h3>Bảng thông số thủy văn</h3><p>Giá trị đọc từ sheet Thủy văn</p></div></div><div class="tablewrap"><table><thead><tr><th>Thời điểm</th><th>Mực nước (m)</th><th>Lưu lượng về (m³/s)</th><th>Chạy máy (m³/s)</th><th>Duy trì dòng chảy (m³/s)</th><th>Xả tràn (m³/s)</th><th>Mưa (mm)</th></tr></thead><tbody><tr><td>01/12/2026 13:00</td><td>409,90</td><td>168,00</td><td>50,69</td><td>1,81</td><td>99,10</td><td>5,00</td></tr></tbody></table></div><div class="note">Sheet Thủy văn ngày trong file hiện chưa có bản ghi dữ liệu; khu vực tổng hợp ngày sẽ hiển thị khi có dữ liệu được nhập.</div></div>
+ </section>
+ <section class="page" id="qc"><div class="heading"><div><h1>Sản lượng hợp đồng (Qc)</h1><p>Phân bổ Qc theo 48 chu kỳ, mỗi chu kỳ 30 phút</p></div><label class="datepill">Kỳ hợp đồng: <select id="qcMonth" style="border:0;background:transparent;font:inherit;color:inherit;outline:none"><option value="12/2026">Tháng 12/2026</option></select></label></div>
+  <div class="grid cards"><div class="card"><div class="cardtop">Qc ngày 01/12</div><div class="metric">1.896,193</div><div class="unit">MWh</div></div><div class="card"><div class="cardtop">Số chu kỳ</div><div class="metric">48</div><div class="unit">chu kỳ/ngày</div></div><div class="card"><div class="cardtop">Độ dài chu kỳ</div><div class="metric">30</div><div class="unit">phút</div></div><div class="card"><div class="cardtop">Tổng Qc tháng (tính từ Qc ngày)</div><div class="metric" id="qcMonthTotal">—</div><div class="unit">MWh</div></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Qc phân bổ theo chu kỳ ngày 01/12/2026</h3><p>Giá trị từ 48 cột chu kỳ trong sheet Sản lượng hợp đồng</p></div></div><div class="qcbar" id="qcFull" style="height:250px"></div><div class="qcaxis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Ngày</th><th>Qc ngày (MWh)</th></tr></thead><tbody id="qcTable"></tbody></table></div></div>
+ </section>
+ <section class="page" id="market"><div class="heading"><div><h1>Thị trường điện</h1><p>Giá điện theo miền và giá hệ thống</p></div><span class="datepill">01/12/2026 · 13:00</span></div>
+  <div class="grid cards"><div class="card"><div class="cardtop">Miền Bắc</div><div class="metric">1.591,5</div><div class="unit">đ/kWh</div></div><div class="card"><div class="cardtop">Miền Trung</div><div class="metric">1.513,3</div><div class="unit">đ/kWh</div></div><div class="card"><div class="cardtop">Miền Nam</div><div class="metric">1.580,6</div><div class="unit">đ/kWh</div></div><div class="card"><div class="cardtop">Hệ thống</div><div class="metric">1.538,0</div><div class="unit">đ/kWh</div></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Bảng giá điện</h3><p>Giá trị theo sheet Thị trường điện</p></div></div><table><thead><tr><th>Thời điểm</th><th>Miền Bắc</th><th>Miền Trung</th><th>Miền Nam</th><th>Hệ thống</th></tr></thead><tbody><tr><td>01/12/2026 13:00</td><td>1.591,5</td><td>1.513,3</td><td>1.580,6</td><td>1.538,0</td></tr></tbody></table></div>
+ </section>
+ <section class="page" id="log"><div class="heading"><div><h1>Nhật ký vận hành</h1><p>Diễn biến công suất tổ máy theo các sự kiện vận hành</p></div><span class="datepill">01/12/2026</span></div>
+  <div class="grid cards"><div class="card"><div class="cardtop">Pmin tham chiếu</div><div class="metric">39</div><div class="unit">MW</div></div><div class="card"><div class="cardtop">Pmax tham chiếu</div><div class="metric">62,5</div><div class="unit">MW</div></div><div class="card"><div class="cardtop">Công suất H1 lúc 13:00</div><div class="metric">62,5</div><div class="unit">MW · theo sự kiện gần nhất</div></div><div class="card"><div class="cardtop">Công suất H2</div><div class="metric">62,5</div><div class="unit">MW · theo sự kiện gần nhất có dữ liệu</div></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Nhật ký sự kiện</h3><p>Giữ nguyên 6 cột theo cấu trúc Google Sheets</p></div></div><div class="tablewrap"><table><thead><tr><th>Thời điểm</th><th>Tổ máy</th><th>Sự kiện</th><th>Công suất (MW)</th></tr></thead><tbody><tr><td>01/12/2026 00:00</td><td>H1</td><td><span class="pill blue">Khởi động</span></td><td>62,5</td></tr><tr><td>01/12/2026 00:00</td><td>H2</td><td><span class="pill blue">Khởi động</span></td><td>62,5</td></tr><tr><td>01/12/2026 09:00</td><td>H1</td><td><span class="pill amber">Giảm tải</span></td><td>39,0</td></tr><tr><td>01/12/2026 13:00</td><td>H1</td><td><span class="pill">Tăng tải</span></td><td>62,5</td></tr></tbody></table></div><div class="note">Biểu đồ công suất được dựng từ các sự kiện hợp lệ có đủ thời điểm, tổ máy, loại sự kiện và giá trị công suất. Pmin 39 MW và Pmax 62,5 MW là giới hạn tham chiếu do người dùng cung cấp.</div></div>
+ </section>
+ <div class="footer">ĐAKĐRINH OPERATION DATA CENTER · BẢN THỬ NGHIỆM GIAO DIỆN · KHÔNG DÙNG CHO ĐIỀU ĐỘ / QUYẾT ĐỊNH VẬN HÀNH</div>
+</main></div>
+<script src="data.js"></script>
+<script>
+const D=window.DAKDRINH_DATA;
+const p=D.production, h=D.hydro;
+const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+setText('m-day',fmt(p.terminal));
+setText('m-commercial-day',fmt(p.commercialDay));
+setText('m-commercial-month',fmt(p.commercialMonth));
+setText('m-level',fmt(h.level,2));
+const fmt=(n,d=0)=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const navs=document.querySelectorAll('.nav button');
+navs.forEach(b=>b.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');document.getElementById('crumb').textContent=b.textContent.trim();document.getElementById('side').classList.remove('open');window.scrollTo(0,0)}));
+function drawPower(){
+ const svg=document.getElementById('powerChart'), W=650,H=235,L=42,R=12,T=12,B=32, iw=W-L-R, ih=H-T-B;
+ const times=['00:00','09:00','13:00']; const h1=[62.5,39,62.5],h2=[62.5,62.5,62.5],tot=h1.map((v,i)=>v+h2[i]);
+ const x=i=>L+i*iw/(times.length-1), y=v=>T+ih-(v/140)*ih;
+ let s='';
+ [0,35,70,105,140].forEach(v=>{s+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e9eef5"/><text x="${L-9}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#8190a5">${v}</text>`});
+ [39,62.5].forEach((v,i)=>{s+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="${i?'#d59a3b':'#9aa8bb'}" stroke-dasharray="4 4"/><text x="${W-R-2}" y="${y(v)-5}" text-anchor="end" font-size="9" fill="#8a6a2b">${i?'Pmax 62,5':'Pmin 39'}</text>`});
+ const step=(arr,color)=>{let path=`M ${x(0)} ${y(arr[0])}`;for(let i=1;i<arr.length;i++)path+=` H ${x(i)} V ${y(arr[i])}`;s+=`<path d="${path}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>`;arr.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${color}" stroke="#fff" stroke-width="2"/>`)};
+ step(h1,'#2865df');step(h2,'#16a6a0');step(tot,'#8b65cf');
+ times.forEach((t,i)=>s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#718096">${t}</text>`);
+ svg.innerHTML=s;
+}
+function bars(id,values){const el=document.getElementById(id);const max=Math.max(...values.filter(v=>typeof v==='number'));el.innerHTML=values.map((v,i)=>{let n=typeof v==='number'?v:0;return `<span title="Chu kỳ ${i+1}" data-v="${fmt(n,3)}" style="height:${Math.max(2,n/max*100)}%"></span>`}).join('')}
+drawPower();bars('qcMini',D.qcCycles);bars('qcFull',D.qcCycles);
+if(document.getElementById('qcMonthTotal')) document.getElementById('qcMonthTotal').textContent=fmt(D.qcDays.reduce((s,d)=>s+Number(d.total||0),0),3);
+document.getElementById('qcTable').innerHTML=D.qcDays.map(d=>`<tr><td>${d.date}/2026</td><td class="num">${fmt(d.total,3)}</td></tr>`).join('');
+</script>
+</body></html>
